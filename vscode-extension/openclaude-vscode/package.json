@@ -148,6 +148,14 @@
             "Read-only mode — no file modifications allowed"
           ],
           "description": "Permission mode for chat sessions. Controls which tool operations are auto-approved."
+        },
+        "openclaude.environmentVariables": {
+          "type": "object",
+          "default": {},
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Environment variables to pass to the OpenClaude process when launching (e.g. ANTHROPIC_API_KEY, OPENAI_API_KEY, etc.)."
         }
       }
     },

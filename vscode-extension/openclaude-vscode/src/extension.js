@@ -310,6 +310,13 @@ async function launchOpenClaude(options = {}) {
     env.CLAUDE_CODE_USE_OPENAI = '1';
   }
 
+  const envVars = configured.get('environmentVariables', {});
+  for (const [key, value] of Object.entries(envVars)) {
+    if (typeof value === 'string') {
+      env[key] = value;
+    }
+  }
+
   const terminalOptions = {
     name: terminalName,
     env,

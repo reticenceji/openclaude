@@ -31,6 +31,13 @@ function getLaunchConfig() {
   const permissionMode = cfg.get('permissionMode', 'acceptEdits');
   const env = {};
   if (shimEnabled) env.CLAUDE_CODE_USE_OPENAI = '1';
+
+  const envVars = cfg.get('environmentVariables', {});
+  for (const [key, value] of Object.entries(envVars)) {
+    if (typeof value === 'string') {
+      env[key] = value;
+    }
+  }
   const folders = vscode.workspace.workspaceFolders;
   const cwd = folders && folders.length > 0 ? folders[0].uri.fsPath : undefined;
   return { command, cwd, env, permissionMode };
